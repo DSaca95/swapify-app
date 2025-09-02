@@ -56,11 +56,12 @@ function Search({  setSelectedOffer }) {
   return (
     <div className='searchContainer'>
       <h2>Search</h2>
-      <input
-        type="text"
-        placeholder='Search...'
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
+        <input
+          type="text"
+          placeholder='Search...'
+          name="search"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
         />
         <div className='labelContainer'>
           <button
@@ -92,9 +93,10 @@ function Search({  setSelectedOffer }) {
           {filteredOffers.length === 0 && <p>No results found...</p>}
           {filteredOffers.map((offer) => (
             <div key={offer.id} className='searchItem'>
+              <div className={`post-img ${offer.category.toLowerCase()}`}></div>
               <h3>{offer.title}</h3>
               <span className='category'>{offer.category}</span>
-              <span>{offer.estimatedValue}$</span>
+              <span>{offer.estimatedValue} $</span>
               <button 
               className='discButton'
               id={offer.id}
