@@ -3,6 +3,7 @@ import { useView } from "../CurrentViewContext.jsx";
 
 function DisplayOffer({ offer }) {
   const {setCurrentView} = useView();
+  
   const myOffers = [
     { id: 1, title: "Guitar Lesson", category: "skill" },
     { id: 2, title: "Bowling ball", category: "item" },
@@ -16,7 +17,13 @@ function DisplayOffer({ offer }) {
       <h2>{offer.title}</h2>
       <div className='itemCard'>
 
-      <div className={`post-img ${offer.category.toLowerCase()}`}></div>
+        {offer.image ? (
+          <img
+            src={offer.image}
+            alt={offer.title}
+            style={{ width: '400px', height: "400px", objectFit: "contain" }}
+          />) : (<div className={`post-img ${offer.category.toLowerCase()}`}></div>
+        )}
         <div>
           <p>Category: {offer.category}</p>
           <p>Est.Value: {offer.estimatedValue}</p>

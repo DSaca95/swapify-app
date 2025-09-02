@@ -1,6 +1,7 @@
 import { useState } from "react";
-import PostButton from "./PostIcon";
 import { useLoader } from "../LoaderContext";
+import {database} from "../firebase";
+import {ref as dbRef, push} from "firebase/database";
 
 export default function CreateOffer() {
   const [form, setForm] = useState({
@@ -8,37 +9,44 @@ export default function CreateOffer() {
     description: "",
     estimatedValue: "",
     category: "item",
+    image: "",
     availability: "",
   });
 
   const {showLoader, hideLoader} = useLoader();
+  const [preview, setPreview] = useState(null);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
 
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setForm({...form, image: reader.result})
+      setPreview(reader.result);
+    };
+    reader.readAsDataURL(file);
+  }
   const  handleSubmit = async (e) => {
     e.preventDefault();
     console.log("Submitted Offer:", form);
     showLoader();
-    await fetch('https://swapify-796c6-default-rtdb.europe-west1.firebasedatabase.app/newOffer.json',{
-      method: 'POST',
-      body: JSON.stringify(form),
-    headers: {
-      "Content-type": "application/json"
-    }
-  });
-  setForm({
-    title: "",
-    description: "",
-    estimatedValue: "",
-    category: "item",
-    availability: "",
-  })
-  hideLoader();
+    const newOffer = {...form};
+    await push(dbRef(database, "newOffer"), newOffer);
+    setForm({
+      title: "",
+      description: "",
+      estimatedValue: "",
+      category: "item",
+      image: "",
+      availability: "",
+    });
+    setPreview(null);
+    hideLoader();
   }
-     
-  
 
   return (    
     <form className="postForm" onSubmit={handleSubmit}>
@@ -73,6 +81,10 @@ export default function CreateOffer() {
         <option value="skill">Skill</option>
         <option value="time">Time</option>
       </select>
+      <div>
+        <input type="file" onChange={handleImageChange} />
+        {preview && <img src={preview} alt="Preview" style={{ width: 200 }} />}
+      </div>
       <input
         name="availability"
         placeholder="Availability"
