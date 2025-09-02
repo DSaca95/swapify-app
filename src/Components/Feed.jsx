@@ -35,7 +35,15 @@ export default function Feed({ setSelectedOffer }) {
           console.log(post);
           return (
           <div key={post.key} className='post'>
-              <div className={`post-img ${post.category.toLowerCase()}`}></div>
+              <div className={`post-img ${post.category.toLowerCase()}`}>
+                {post.image && (
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                )}
+              </div>
               <div className='postDetails'>
                 <h3>{post.title}</h3>
                 <p>{post.category}</p>
