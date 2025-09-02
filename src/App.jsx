@@ -10,6 +10,7 @@ import CreateNeedOffer from './Components/CreateNeedOffer';
 import RegisterForm from './Components/RegisterForm.jsx';
 import { LoaderProvider } from './LoaderContext.jsx';
 import Loader from "./Components/Loader.jsx";
+import Search from './Components/Search.jsx';
 
 function App() {
   const { currentView } = useView();
@@ -24,7 +25,8 @@ function App() {
           <Feed setSelectedOffer={setSelectedOffer} />
         )}
       {currentView === "create" && <CreateOffer />}
-      {currentView === "search" && <div>Search Coming Soon...</div>}
+      {currentView === "search" && (
+        <Search setSelectedOffer={setSelectedOffer} />)}
       {currentView === "display" && (
         <DisplayOffer offer={selectedOffer} />
       )}
