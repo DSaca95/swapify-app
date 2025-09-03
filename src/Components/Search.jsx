@@ -1,16 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { useLoader } from '../LoaderContext';
-import { useView } from '../CurrentViewContext';
+import  { useNavigate } from 'react-router-dom';
 
-function Search({  setSelectedOffer }) {
+function Search() {
   const [allOffers, setAllOffers] = useState([]);
   const [filteredOffers, setFilteredOffers] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
 
   const { showLoader, hideLoader } = useLoader();
-  const {setCurrentView} = useView();
+  const navigate = useNavigate();
 
+  const handleSelect = (offer) => {
+    navigate('/display-post', { state: offer });
+  }
+  
   useEffect(() => {
     const fetchForSearch = async () => {
       try {
@@ -101,8 +105,7 @@ function Search({  setSelectedOffer }) {
               className='discButton'
               id={offer.id}
               onClick={ () => {
-                setSelectedOffer(offer);
-                setCurrentView("display");
+                handleSelect(offer);
               }}
               >
                 Discover

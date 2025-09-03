@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from 'react'
-import { useView } from "../CurrentViewContext.jsx";
 import { useLoader } from '../LoaderContext.jsx';
+import  { useNavigate } from 'react-router-dom';
 
-export default function Feed({ setSelectedOffer }) {
+export default function Feed() {
   const [posts, setPosts] = useState([]);
-  const {setCurrentView} = useView();
   const {showLoader, hideLoader} = useLoader();
 
+  const navigate = useNavigate();
+
+  const handleSelect = (offer) => {
+    navigate('/display-post', { state: offer });
+  }
   useEffect(() => {
     async function fetchFeed(){
     try {
@@ -52,8 +56,7 @@ export default function Feed({ setSelectedOffer }) {
               <button id={post.id}
               className='discButton'
               onClick={() => {
-                setSelectedOffer(post);
-                setCurrentView("display");
+                handleSelect(post);
               }}
               >
                 Discover

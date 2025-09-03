@@ -1,8 +1,11 @@
 import React from 'react'
 import { useView } from "../CurrentViewContext.jsx";
+import { useLocation } from 'react-router-dom';
 
-function DisplayOffer({ offer }) {
+function DisplayOffer() {
   const {setCurrentView} = useView();
+  const location = useLocation();
+  const offer = location.state;
   
   const myOffers = [
     { id: 1, title: "Guitar Lesson", category: "skill" },
