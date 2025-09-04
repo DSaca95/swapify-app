@@ -5,15 +5,15 @@
     import DisplayOffer from './Components/DisplayOffer';
     import './App.css';
     import LogoAndProfile from './Components/LogoAndProfile';
-
     import CreateNeedOffer from './Components/CreateNeedOffer';
     import RegisterForm from './Components/RegisterForm.jsx';
     import { LoaderProvider } from './LoaderContext.jsx';
     import Loader from "./Components/Loader.jsx";
     import Search from './Components/Search.jsx';
     import { BrowserRouter, Routes, Route } from 'react-router-dom' ;
+    import Notifications from './Components/Notifications.jsx';
 
-    function App() {
+  export default function App() {
 
       return (
         <LoaderProvider>
@@ -33,26 +33,5 @@
         </BrowserRouter>
         <Loader />
         </LoaderProvider>
-      /*  <LoaderProvider>
-          <LogoAndProfile />
-          <NavTools />
-
-            {currentView === "feed" && (
-              <Feed setSelectedOffer={setSelectedOffer} />
-            )}
-          {currentView === "create" && <CreateOffer />}
-          {currentView === "search" && (
-            <Search setSelectedOffer={setSelectedOffer} />)}
-          {currentView === "display" && (
-            <DisplayOffer offer={selectedOffer} />
-          )}
-          {currentView === "notifications" && <div>Notifications Comming Soon...</div>}
-          {currentView === "register" && <RegisterForm />}
-          {currentView === "create-need" && <CreateNeedOffer offer={selectedOffer} />}
-          {currentView === "profile" && <div>User's Profile Comming Soon...</div>}
-          <Loader />
-        </LoaderProvider> */
       );
-    }
-
-    export default App;
+}
