@@ -13,6 +13,7 @@ import Search from './Components/Search.jsx';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom' ;
 import Notifications from './Components/Notifications.jsx';
 import {Navigate, Outlet} from "react-router-dom";
+import SignIn from './Components/SignIn.jsx';
 
 const PrivateRoutes = () => {
   let auth = {'token':false}
@@ -35,6 +36,7 @@ export default function App() {
             <Route element={<PrivateRoutes/>}>
               <Route path='/profile' element={<p>Profile comming soon...</p>}/>
             </Route>
+            <Route path='sign-in' element={<SignIn/>}/>
             <Route path='/' element={<Feed />} />
             <Route path='/post' element={<CreateOffer />} />
             <Route path='/search' element={<Search />} />
