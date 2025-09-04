@@ -1,3 +1,4 @@
+import { signOut } from 'firebase/auth';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -12,10 +13,15 @@ function LogoAndProfile() {
                     onClick={() => navigate('/register')}>
                     Sign Up
                 </button>
-                <div className='prof' onClick={() => navigate('/profile')}>
-                <div className="profileIcon"></div>
-                <span className="profileText">Profile</span>
-                </div>
+                
+                {window.location.href === 'http://localhost:5173/profile' ? (
+                    <button onClick={signOut}>Sign out</button>
+                ) : (
+                    <div className='prof' onClick={() => navigate('/profile')}>
+                    <div className="profileIcon"></div>
+                    <span className="profileText">Profile</span>
+                    </div>
+                )}
             </div>
         </div>
     )

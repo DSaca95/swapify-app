@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebase"; // adjust path if needed
+import { auth } from "../firebase";
 
 function SignIn() {
   const navigate = useNavigate();
@@ -19,7 +19,7 @@ function SignIn() {
     try {
       const user = await signInWithEmailAndPassword(auth, email, password);
       console.log(user)
-      navigate("/feed");
+      navigate("/");
     } catch (err) {
       setError(err.code || err.message);
     } finally {
