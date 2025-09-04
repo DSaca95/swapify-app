@@ -11,6 +11,7 @@
     import Loader from "./Components/Loader.jsx";
     import Search from './Components/Search.jsx';
     import { BrowserRouter, Routes, Route } from 'react-router-dom' ;
+    import Profile from './Components/Profile.jsx';
     import Notifications from './Components/Notifications.jsx';
 
   export default function App() {
@@ -27,7 +28,7 @@
             <Route path='/display-post' element={<DisplayOffer />} />
             <Route path='/register' element={<RegisterForm />} />
             <Route path='/need-offer' element={<CreateNeedOffer/>} />
-            <Route path='/profile' element={<p>Profile comming soon...</p>} />
+            <Route path='/profile' element={<Profile />} />
 
           </Routes>
         </BrowserRouter>
