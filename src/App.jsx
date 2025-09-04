@@ -14,6 +14,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom' ;
 import Notifications from './Components/Notifications.jsx';
 import {Navigate, Outlet} from "react-router-dom";
 import SignIn from './Components/SignIn.jsx';
+import Profile from './Components/Profile.jsx';
 
 const PrivateRoutes = () => {
   let auth = {'token':false}
@@ -34,7 +35,7 @@ export default function App() {
         <NavTools />
           <Routes>
             <Route element={<PrivateRoutes/>}>
-              <Route path='/profile' element={<p>Profile comming soon...</p>}/>
+              <Route path='/profile' element={<Profile/>}/>
             </Route>
             <Route path='sign-in' element={<SignIn/>}/>
             <Route path='/' element={<Feed />} />
@@ -44,7 +45,7 @@ export default function App() {
             <Route path='/register' element={<RegisterForm />} />
             <Route path='/need-offer' element={<CreateNeedOffer/>} />
             <Route path='/notification' element={<Notifications/>}/>
-            <Route path='/login' element={<Login/>}/>
+            <Route path='/login' element={<SignIn/>}/>
           </Routes>
       </Router>
       <Loader />
