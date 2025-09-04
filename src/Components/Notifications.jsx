@@ -6,7 +6,7 @@ const notifications = [
 
 function Notifications() {
   return (
-    <div>
+    <div className='notiContainer'>
       <h1 className='notiHeader'>Notifications</h1>
       <div className='notiBox'>
         {notifications.length > 0 ? (

@@ -28,7 +28,9 @@ function SignIn() {
   };
 
   return (
-    <form onSubmit={handleSignIn}>
+    <div className="loginContainer">
+    <h2>Sign in:</h2>
+    <form className="loginForm" onSubmit={handleSignIn}>
       <label>Email</label>
       <input
         type="email"
@@ -49,12 +51,13 @@ function SignIn() {
         autoComplete="current-password"
       />
 
-      <button type="submit" disabled={submitting}>
+      <button className="loginButton" type="submit" disabled={submitting}>
         {submitting ? "Signing in..." : "Sign In"}
       </button>
 
       {error && <p style={{ color: "red", marginTop: 8 }}>{error}</p>}
     </form>
+    </div>
   );
 }
 

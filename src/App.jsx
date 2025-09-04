@@ -44,7 +44,7 @@ export default function App() {
             <Route path='/display-post' element={<DisplayOffer />} />
             <Route path='/register' element={<RegisterForm />} />
             <Route path='/need-offer' element={<CreateNeedOffer/>} />
-            <Route path='/notification' element={<Notifications/>}/>
+            <Route path='/notifications' element={<Notifications/>}/>
             <Route path='/login' element={<SignIn/>}/>
           </Routes>
       </Router>
