@@ -76,7 +76,7 @@ export default function CreateNeedOffer({offer}) {
         onChange={handleChange}
       />
 
-      <button className="needButton" type="submit">Post Offer</button>
+      <button className="needButton" type="submit" onClick={handleSubmit}>Post Offer</button>
     </form>
   );
 }

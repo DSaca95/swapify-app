@@ -1,18 +1,18 @@
 import React, { Component } from 'react';
-import { useView } from '../CurrentViewContext';
+import { useNavigate } from 'react-router-dom';
 
 function LogoAndProfile() {
-    const { setCurrentView } = useView();
+    const navigate = useNavigate();
 
     return(
         <div className='logoProfContainer'>
-            <div className='logoContainer'></div>
+            <div className='logoContainer' onClick={() => navigate('/')}></div>
             <div className='profileContainer'>
                 <button className='signUpButton' 
-                    onClick={() => setCurrentView("register")}>
+                    onClick={() => navigate('/register')}>
                     Sign Up
                 </button>
-                <div className='prof' onClick={() => setCurrentView("profile")}>
+                <div className='prof' onClick={() => navigate('/profile')}>
                 <div className="profileIcon"></div>
                 <span className="profileText">Profile</span>
                 </div>
