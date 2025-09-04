@@ -17,7 +17,7 @@ import SignIn from './Components/SignIn.jsx';
 import Profile from './Components/Profile.jsx';
 
 const PrivateRoutes = () => {
-  let auth = {'token':false}
+  let auth = {'token':true}
   return (
     auth.token ? <Outlet></Outlet> : <Navigate to='/login'></Navigate>
   )

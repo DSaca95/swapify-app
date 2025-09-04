@@ -19,7 +19,7 @@ function SignIn() {
     try {
       const user = await signInWithEmailAndPassword(auth, email, password);
       console.log(user)
-      navigate("/feed");
+      navigate("/");
     } catch (err) {
       setError(err.code || err.message);
     } finally {
