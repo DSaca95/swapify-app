@@ -9,8 +9,8 @@ const db = database;
 export function AuthProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null);        
   const [currentUserData, setCurrentUserData] = useState(null); 
-  const [ready, setReady] = useState(false);                    
-
+  const [ready, setReady] = useState(false);
+  
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (user) => {
       setCurrentUser(user ?? null);
