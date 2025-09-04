@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLoader } from "../LoaderContext";
 import {database} from "../firebase";
 import {ref as dbRef, push} from "firebase/database";
+import { useAuth } from "../AuthContext";
 
 export default function CreateOffer() {
   const [form, setForm] = useState({
@@ -12,7 +13,7 @@ export default function CreateOffer() {
     image: "",
     availability: "",
   });
-
+  const {currentUser} = useAuth();
   const {showLoader, hideLoader} = useLoader();
   const [preview, setPreview] = useState(null);
 
@@ -34,7 +35,10 @@ export default function CreateOffer() {
     e.preventDefault();
     console.log("Submitted Offer:", form);
     showLoader();
-    const newOffer = {...form};
+    const newOffer = {
+      ...form,
+      ownerId: currentUser.uid,
+    };
     await push(dbRef(database, "newOffer"), newOffer);
     setForm({
       title: "",

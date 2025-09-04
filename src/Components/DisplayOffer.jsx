@@ -1,12 +1,14 @@
 import React from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../AuthContext';
+import { sendNotification } from '../utils/notifications';
 
 function DisplayOffer() {
 
   const navigate = useNavigate()
-
   const location = useLocation();
   const offer = location.state;
+  const {currentUser} = useAuth();
   
   const myOffers = [
     { id: 1, title: "Guitar Lesson", category: "skill" },
@@ -45,9 +47,27 @@ function DisplayOffer() {
             {item.title} ({item.category})
           </option>
         ))}
+        <option value="create">Create an Offer</option>
         </select>
       </div>
-      <button className='needButton' onClick={() => {navigate("/need-offer")}}>Need</button>
+      <button
+        className='needButton'
+        onClick={() => {
+          const selectedId = document.getElementById('myItems').value;
+          if(selectedId === 'create') {
+           navigate('/need-offer');
+           return;
+          }
+          if (currentUser && currentUser.uid !== offer.ownerId) {
+            sendNotification(
+              offer.ownerId,
+              currentUser,
+              offer
+            );
+          }
+          alert(`Notification sent to the owner about item #${offer.id}`); 
+        }}
+      >Need</button>
     </div>
   )
 }
