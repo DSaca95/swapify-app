@@ -1,37 +1,51 @@
-    import React from 'react';
-    import NavTools from './Components/NavTools';
-    import Feed from './Components/Feed';
-    import CreateOffer from './Components/CreateOffer';
-    import DisplayOffer from './Components/DisplayOffer';
-    import './App.css';
-    import LogoAndProfile from './Components/LogoAndProfile';
-    import CreateNeedOffer from './Components/CreateNeedOffer';
-    import RegisterForm from './Components/RegisterForm.jsx';
-    import { LoaderProvider } from './LoaderContext.jsx';
-    import Loader from "./Components/Loader.jsx";
-    import Search from './Components/Search.jsx';
-    import { BrowserRouter, Routes, Route } from 'react-router-dom' ;
-    import Notifications from './Components/Notifications.jsx';
+import React from 'react';
+import NavTools from './Components/NavTools';
+import Feed from './Components/Feed';
+import CreateOffer from './Components/CreateOffer';
+import DisplayOffer from './Components/DisplayOffer';
+import './App.css';
+import LogoAndProfile from './Components/LogoAndProfile';
+import CreateNeedOffer from './Components/CreateNeedOffer';
+import RegisterForm from './Components/RegisterForm.jsx';
+import { LoaderProvider } from './LoaderContext.jsx';
+import Loader from "./Components/Loader.jsx";
+import Search from './Components/Search.jsx';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom' ;
+import Notifications from './Components/Notifications.jsx';
+import {Navigate, Outlet} from "react-router-dom";
 
-  export default function App() {
+const PrivateRoutes = () => {
+  let auth = {'token':false}
+  return (
+    auth.token ? <Outlet></Outlet> : <Navigate to='/login'></Navigate>
+  )
+}
 
-      return (
-        <LoaderProvider>
-        <BrowserRouter>
-          <LogoAndProfile />
-          <NavTools />
+const Login = () => {
+  return <h2>Login oldal – ide kell majd a bejelentkezés</h2>;
+};
+
+export default function App() {
+  return (
+    <LoaderProvider>
+      <Router>
+        <LogoAndProfile />
+        <NavTools />
           <Routes>
+            <Route element={<PrivateRoutes/>}>
+              <Route path='/profile' element={<p>Profile comming soon...</p>}/>
+            </Route>
             <Route path='/' element={<Feed />} />
             <Route path='/post' element={<CreateOffer />} />
             <Route path='/search' element={<Search />} />
             <Route path='/display-post' element={<DisplayOffer />} />
             <Route path='/register' element={<RegisterForm />} />
             <Route path='/need-offer' element={<CreateNeedOffer/>} />
-            <Route path='/profile' element={<p>Profile comming soon...</p>} />
-
+            <Route path='/notification' element={<Notifications/>}/>
+            <Route path='/login' element={<Login/>}/>
           </Routes>
-        </BrowserRouter>
-        <Loader />
-        </LoaderProvider>
-      );
+      </Router>
+      <Loader />
+    </LoaderProvider>
+  );
 }
