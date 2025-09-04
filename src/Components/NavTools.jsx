@@ -1,15 +1,13 @@
-import React from 'react';
-
 import HomeButton from './HomeIcon';
 import SearchButton from './SearchIcon';
 import PostButton from './PostIcon';
 import NotiButton from './NotiIcon';
 import { useNavigate } from 'react-router-dom';
-
-
+import {useAuth} from "../AuthContext";
 
 function NavTools() {
   const navigate = useNavigate();
+  const {currentUser} = useAuth();
 
   return (
     <div className='navContainer'>
@@ -27,11 +25,12 @@ function NavTools() {
         <PostButton />
         <span>Post</span>
       </button>
-
-      <button className='navButton' onClick={() => navigate('/notifications')}>
-        <NotiButton />
-        <span>Notifications</span>
-      </button>
+      {currentUser && (
+        <button className='navButton' onClick={() => navigate('/notifications')}>
+          <NotiButton />
+          <span>Notifications</span>
+        </button>
+      )}
     </div>
   );
 }

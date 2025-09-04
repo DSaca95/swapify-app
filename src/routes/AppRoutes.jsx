@@ -15,10 +15,10 @@ export default function AppRoutes() {
         <Routes>
             <Route element={<PrivateRoutes/>}>
                 <Route path='/profile' element={<Profile/>}/>
+                <Route path='/post' element={<CreateOffer />} />
             </Route>
             <Route path='/login' element={<SignIn/>}/>
             <Route path='/' element={<Feed />} />
-            <Route path='/post' element={<CreateOffer />} />
             <Route path='/search' element={<Search />} />
             <Route path='/display-post' element={<DisplayOffer />} />
             <Route path='/register' element={<RegisterForm />} />
