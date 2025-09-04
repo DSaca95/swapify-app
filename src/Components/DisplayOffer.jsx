@@ -1,8 +1,12 @@
 import React from 'react'
-import { useView } from "../CurrentViewContext.jsx";
+import { useLocation, useNavigate } from 'react-router-dom';
 
-function DisplayOffer({ offer }) {
-  const {setCurrentView} = useView();
+function DisplayOffer() {
+
+  const navigate = useNavigate()
+
+  const location = useLocation();
+  const offer = location.state;
   
   const myOffers = [
     { id: 1, title: "Guitar Lesson", category: "skill" },
@@ -43,7 +47,7 @@ function DisplayOffer({ offer }) {
         ))}
         </select>
       </div>
-      <button className='needButton' onClick={() => {setCurrentView('create-need')}}>Need</button>
+      <button className='needButton' onClick={() => {navigate("/need-offer")}}>Need</button>
     </div>
   )
 }

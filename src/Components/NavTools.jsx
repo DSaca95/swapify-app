@@ -1,34 +1,34 @@
 import React from 'react';
 
-import { useView } from "../CurrentViewContext.jsx";
-
 import HomeButton from './HomeIcon';
 import SearchButton from './SearchIcon';
 import PostButton from './PostIcon';
 import NotiButton from './NotiIcon';
+import { useNavigate } from 'react-router-dom';
 
 
 
 function NavTools() {
-  const { setCurrentView } = useView();
+  const navigate = useNavigate();
+
   return (
     <div className='navContainer'>
-      <button className='navButton' onClick={() => setCurrentView("feed")}>
+      <button className='navButton' onClick={() => navigate('/')}>
         <HomeButton />
         <span>Feed</span>
       </button>
 
-      <button className='navButton' onClick={() => setCurrentView("search")}>
+      <button className='navButton' onClick={() => navigate('/search')}>
         <SearchButton />
         <span>Search</span>
       </button>
 
-      <button className='navButton' onClick={() => setCurrentView("create")}>
+      <button className='navButton' onClick={() => navigate('/post')}>
         <PostButton />
         <span>Post</span>
       </button>
 
-      <button className='navButton' onClick={() => setCurrentView("notifications")}>
+      <button className='navButton' onClick={() => navigate('/notifications')}>
         <NotiButton />
         <span>Notifications</span>
       </button>
