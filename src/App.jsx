@@ -5,15 +5,15 @@
     import DisplayOffer from './Components/DisplayOffer';
     import './App.css';
     import LogoAndProfile from './Components/LogoAndProfile';
-
     import CreateNeedOffer from './Components/CreateNeedOffer';
     import RegisterForm from './Components/RegisterForm.jsx';
     import { LoaderProvider } from './LoaderContext.jsx';
     import Loader from "./Components/Loader.jsx";
     import Search from './Components/Search.jsx';
     import { BrowserRouter, Routes, Route } from 'react-router-dom' ;
+    import Notifications from './Components/Notifications.jsx';
 
-    function App() {
+  export default function App() {
 
       return (
         <LoaderProvider>
@@ -34,6 +34,4 @@
         <Loader />
         </LoaderProvider>
       );
-    }
-
-    export default App;
+}
