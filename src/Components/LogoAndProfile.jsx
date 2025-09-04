@@ -15,7 +15,7 @@ function LogoAndProfile() {
                 </button>
                 
                 {window.location.href === 'http://localhost:5173/profile' ? (
-                    <button onClick={signOut}>Sign out</button>
+                    <button className='signOutButton' onClick={signOut}>Sign out</button>
                 ) : (
                     <div className='prof' onClick={() => navigate('/profile')}>
                     <div className="profileIcon"></div>

@@ -7,9 +7,9 @@ import { ref, get } from "firebase/database";
 const AuthContext = createContext(null);
 const db = database;
 export function AuthProvider({ children }) {
-  const [currentUser, setCurrentUser] = useState(null);        // Firebase user or null
-  const [currentUserData, setCurrentUserData] = useState(null); // Profile (RTDB) or null
-  const [ready, setReady] = useState(false);                    // First auth check done
+  const [currentUser, setCurrentUser] = useState(null);        
+  const [currentUserData, setCurrentUserData] = useState(null); 
+  const [ready, setReady] = useState(false);                    
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (user) => {
