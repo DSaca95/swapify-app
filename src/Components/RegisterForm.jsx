@@ -41,7 +41,8 @@ function RegisterForm() {
   };
 
   return (
-    <form onSubmit={handleRegistration}>
+    <form className="registerFormContainer registerForm" onSubmit={handleRegistration}>
+      <h2>Registration:</h2>
       <label>Name</label>
       <input
         type="text"
@@ -78,7 +79,7 @@ function RegisterForm() {
         required
       />
 
-      <button type="submit">Register</button>
+      <button className="signUpButton" type="submit">Register</button>
 
       {error && <p style={{ color: "red" }}>{error}</p>}
     </form>
