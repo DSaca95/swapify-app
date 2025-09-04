@@ -11,6 +11,7 @@ import RegisterForm from './Components/RegisterForm.jsx';
 import { LoaderProvider } from './LoaderContext.jsx';
 import Loader from "./Components/Loader.jsx";
 import Search from './Components/Search.jsx';
+import Notifications from './Components/Notifications.jsx';
 
 function App() {
   const { currentView } = useView();
@@ -30,7 +31,7 @@ function App() {
       {currentView === "display" && (
         <DisplayOffer offer={selectedOffer} />
       )}
-      {currentView === "notifications" && <div>Notifications Comming Soon...</div>}
+      {currentView === "notifications" && <Notifications />}
       {currentView === "register" && <RegisterForm />}
       {currentView === "create-need" && <CreateNeedOffer offer={selectedOffer} />}
       {currentView === "profile" && <div>User's Profile Comming Soon...</div>}
