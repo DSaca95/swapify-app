@@ -15,16 +15,25 @@ import Notifications from './Components/Notifications.jsx';
 import {Navigate, Outlet} from "react-router-dom";
 import SignIn from './Components/SignIn.jsx';
 import Profile from './Components/Profile.jsx';
+import { useState, useEffect } from 'react';
+import {auth} from "./firebase";
+import { onAuthStateChanged } from 'firebase/auth';
 
 const PrivateRoutes = () => {
-  let auth = {'token':true}
-  return (
-    auth.token ? <Outlet></Outlet> : <Navigate to='/login'></Navigate>
-  )
-}
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-const Login = () => {
-  return <h2>Login oldal – ide kell majd a bejelentkezés</h2>;
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  if (loading) return <p>Loading...</p>;
+
+  return user ? <Outlet /> : <Navigate to="/login" />;
 };
 
 export default function App() {
@@ -37,15 +46,14 @@ export default function App() {
             <Route element={<PrivateRoutes/>}>
               <Route path='/profile' element={<Profile/>}/>
             </Route>
-            <Route path='sign-in' element={<SignIn/>}/>
+            <Route path='/login' element={<SignIn/>}/>
             <Route path='/' element={<Feed />} />
             <Route path='/post' element={<CreateOffer />} />
             <Route path='/search' element={<Search />} />
             <Route path='/display-post' element={<DisplayOffer />} />
             <Route path='/register' element={<RegisterForm />} />
             <Route path='/need-offer' element={<CreateNeedOffer/>} />
-            <Route path='/notification' element={<Notifications/>}/>
-            <Route path='/login' element={<SignIn/>}/>
+            <Route path='/notifications' element={<Notifications/>}/>
           </Routes>
       </Router>
       <Loader />

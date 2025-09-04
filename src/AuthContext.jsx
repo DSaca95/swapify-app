@@ -32,7 +32,7 @@ export function AuthProvider({ children }) {
     return unsub;
   }, []);
 
-  const signOut = () => fbSignOut(auth);
+  const signOut = async() => await fbSignOut(auth);
 
   return (
     <AuthContext.Provider value={{ currentUser, currentUserData, ready, signOut }}>
