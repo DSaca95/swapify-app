@@ -17,7 +17,7 @@ function LogoAndProfile() {
                     </div>
                 )}
                 {currentUser ? (
-                    <button onClick={signOut}>Sign out</button>
+                    <button className='signOutButton' onClick={signOut}>Sign out</button>
                 ) : (
                     <button className='signUpButton' 
                         onClick={() => navigate('/register')}>

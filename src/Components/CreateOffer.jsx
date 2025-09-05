@@ -5,6 +5,7 @@ import {ref as dbRef, push} from "firebase/database";
 import { useAuth } from "../AuthContext";
 
 export default function CreateOffer() {
+  const { currentUser } = useAuth();
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -35,9 +36,12 @@ export default function CreateOffer() {
     e.preventDefault();
     console.log("Submitted Offer:", form);
     showLoader();
+
     const newOffer = {
       ...form,
-      ownerId: currentUser.uid,
+      userId: currentUser?.uid || null,
+      userEmail: currentUser?.email || null,
+      createdAt: Date.now(),
     };
     await push(dbRef(database, "newOffer"), newOffer);
     setForm({
