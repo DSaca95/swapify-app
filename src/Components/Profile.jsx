@@ -23,7 +23,7 @@ useEffect(() => {
         }
 
         const myOffers = Object.entries(data)
-            .filter(([id, obj]) => obj.userId === currentUser.uid)
+            .filter(([, obj]) => obj.userId === currentUser.uid)
             .map(([id, obj]) => ({ id, ...obj }));
 
             setOffers(myOffers);
@@ -34,12 +34,12 @@ useEffect(() => {
         <div className="profilePageContainer">
             <h2>Profile:</h2>
             <div className="user-card">
-                <h2>User: {currentUserData.displayName || "-"}</h2>
+                <h2>User: {currentUserData?.displayName || "-"}</h2>
                 <div className="profilePicture"></div>
                 <div className="userInfo">
-                    <span>email: {currentUserData?.email || "-"}</span>
-                    <span>First Name: {currentUserData.firstName || "-"}</span>
-                    <span>Last Name: {currentUserData.lastName || "-"}</span>
+                    <span>email: {currentUserData?.email || currentUser?.email || "-"}</span>
+                    <span>First Name: {currentUserData?.firstName || "-"}</span>
+                    <span>Last Name: {currentUserData?.lastName || "-"}</span>
                 </div>
                     <button 
                         className="updateButton"

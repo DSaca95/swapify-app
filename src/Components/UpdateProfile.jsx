@@ -28,6 +28,7 @@ export default function UpdateProfile({ currentUser, currentUserData, closeModal
     return (
         <div className="updateProfileModal">
             <h2>Update Profile</h2>
+            <div class="updateInputs">
             <label>Display Name:</label>
             <input
                 name="displayName"
@@ -49,6 +50,7 @@ export default function UpdateProfile({ currentUser, currentUserData, closeModal
                 onChange={handleChange}
                 placeholder="Last Name"
             />
+            </div>
 
             <div className="buttonGroup">
                 <button onClick={handleSave}>Save</button>
