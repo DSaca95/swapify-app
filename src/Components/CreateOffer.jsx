@@ -5,7 +5,6 @@ import {ref as dbRef, push} from "firebase/database";
 import { useAuth } from "../AuthContext";
 
 export default function CreateOffer() {
-  const { currentUser } = useAuth();
   const [form, setForm] = useState({
     title: "",
     description: "",
